@@ -124,6 +124,7 @@ class LaunchRemotingAgentThreadLeakTest {
         verify(mockSshClient, never()).stop();
         verify(mockSshClient, never()).close();
     }
+
     @Test
     void remotingStderrIsForwardedBeforeChannelOpenWithoutClosingAgentLog() throws Exception {
         EC2WindowsSSHLauncher launcher = spy(new EC2WindowsSSHLauncher());
