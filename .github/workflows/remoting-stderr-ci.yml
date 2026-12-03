@@ -33,7 +33,7 @@ jobs:
       - name: Build HPI and run regression tests
         run: |
           set -o pipefail
-          mvn -B -ntp -Dtest=LaunchRemotingAgentThreadLeakTest package 2>&1 | tee maven-build.log
+          mvn -B -ntp -Dtest=LaunchRemotingAgentThreadLeakTest,RemotingStderrFlowControlTest package 2>&1 | tee maven-build.log
 
       - name: Upload build log and test reports
         if: always()
